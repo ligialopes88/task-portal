@@ -1,5 +1,6 @@
-🇺🇸 [Read in English](README.md)
+   🇧🇷 [Leia em Português](README.pt-br.md)
 
+   
 # Task Portal
 
 A task management and internal communication portal for small teams, built entirely **no-code** with [Bubble.io](https://bubble.io).
