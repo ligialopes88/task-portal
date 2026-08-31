@@ -1,3 +1,5 @@
+🇺🇸 [Read in English](README.md)
+
 # Portal de Tarefas
 
 Portal de gerenciamento de tarefas e comunicação interna para pequenos times, construído inteiramente em **no-code** com [Bubble.io](https://bubble.io).
@@ -89,24 +91,32 @@ Todas as telas seguem o mesmo padrão visual (cards brancos com sombra sobre fun
 
 ## 📸 Capturas de tela
 
-**Index — Login / Cadastro**
+**Index — Login**
 
 ![Login](screenshots/01-index-login.png)
 
+**Signup — Criação de conta**
+
+![Cadastro](screenshots/08-signup.png)
+
 **Dashboard — Criar projeto e lista de projetos**
 
-![Criar projeto](screenshots/02-dashboard-new-project.png)
-![Meus projetos](screenshots/03-dashboard-my-projects.png)
+![Dashboard](screenshots/02-dashboard-new-project.png)
 
-**Project — Detalhes do projeto e tarefas**
+**Project — Criar e listar tarefas**
 
 ![Projeto](screenshots/04-project-view.png)
-![Lista de tarefas](screenshots/05-project-tasks-list.png)
 
-**Task — Detalhes, status/prioridade e comentários**
+**Task — Status, prioridade e comentários**
 
 ![Detalhe da tarefa](screenshots/06-task-detail.png)
-![Comentários](screenshots/07-task-comments.png)
+
+---
+
+## 🎥 Vídeo pitch
+
+- **Português:** _em breve_
+- **English:** _em breve_
 
 ---
 

@@ -1,48 +1,45 @@
-   🇧🇷 [Leia em Português](README.pt-br.md)
+# Portal de Tarefas
 
-   
-# Task Portal
+Portal de gerenciamento de tarefas e comunicação interna para pequenos times, construído inteiramente em **no-code** com [Bubble.io](https://bubble.io).
 
-A task management and internal communication portal for small teams, built entirely **no-code** with [Bubble.io](https://bubble.io).
-
-**Live app:** https://ligialopes88.bubbleapps.io/version-test
+**Aplicação publicada:** https://ligialopes88.bubbleapps.io/version-test
 
 ---
 
-## 📋 About the project
+## 📋 Sobre o projeto
 
-Small teams at early-stage digital service companies often coordinate work through informal channels — WhatsApp messages, loose spreadsheets, scattered notes. This leads to lost context, duplicated effort, and no clear picture of who owns what or where a task actually stands.
+Times pequenos de empresas iniciantes de serviços digitais costumam organizar tarefas por canais informais — WhatsApp, planilhas soltas, anotações dispersas — o que gera perda de contexto, retrabalho e falta de clareza sobre quem é responsável por cada demanda.
 
-**Task Portal** solves this by giving a team a single place to:
+O **Portal de Tarefas** resolve isso oferecendo um espaço único onde um time pode:
 
-- Create **projects** and organize work by team
-- Create **tasks** within each project, with title, description and due date
-- Assign an **owner** and track the **creator** of each task
-- Track **status** (To do / In progress / Done) and **priority** (Low / Medium / High) per task, updated in real time
-- Discuss progress through **comments** attached to each task
+- Criar **projetos** e organizar o trabalho por time (Team)
+- Criar **tarefas** dentro de cada projeto, com título, descrição e prazo
+- Definir **responsável** e **criador** de cada tarefa
+- Acompanhar **status** (To do / In progress / Done) e **prioridade** (Low / Medium / High) de cada tarefa, com atualização em tempo real
+- Conversar sobre o andamento por meio de **comentários** vinculados a cada tarefa
 
-This project was built for the *No-code & Low-code Fundamentals* course (UniFECAF), applying relational data modeling, workflow logic, responsive UI, and publishing — all inside Bubble.
-
----
-
-## 🚀 How to access and test
-
-1. Go to: **https://ligialopes88.bubbleapps.io/version-test**
-2. Sign up with an email and password, or log in if you already have an account.
-3. On the **Dashboard**, create a new project (name + description).
-4. Click the project to open the **Project** page and create a new task.
-5. Click the task to open the **Task** page:
-   - Change the **status** and **priority** from the dropdowns (saves automatically).
-   - Write a comment and submit it — it appears in the task's comment list.
-6. Use the **"← Back"** buttons to navigate back (Task → Project → Dashboard).
-
-No special access needed — anyone can sign up and test the full flow themselves.
+Este projeto foi desenvolvido como parte da disciplina *Fundamentos de No-code e Low-code* (UniFECAF), aplicando na prática modelagem de dados relacional, lógica de workflows, interface responsiva e publicação no Bubble.
 
 ---
 
-## 🧩 Data model
+## 🚀 Como acessar e testar
 
-| Entity | Key fields | Relationships |
+1. Acesse: **https://ligialopes88.bubbleapps.io/version-test**
+2. Crie uma conta (Sign up) com e-mail e senha, ou faça login se já tiver uma.
+3. Na **Dashboard**, crie um novo projeto preenchendo nome e descrição.
+4. Clique no projeto criado para abrir a página do **Project** e crie uma nova tarefa.
+5. Clique na tarefa para abrir a página da **Task**:
+   - Altere o **status** e a **prioridade** pelos dropdowns (salva automaticamente).
+   - Escreva um comentário e envie — ele aparece na lista de comentários da tarefa.
+6. Use os botões **"← Voltar"** para navegar de volta (Task → Project → Dashboard).
+
+Não é necessário nenhum acesso especial: qualquer pessoa pode criar sua própria conta e testar o fluxo completo.
+
+---
+
+## 🧩 Modelagem de dados
+
+| Entidade | Campos principais | Relacionamentos |
 |---|---|---|
 | **Team** | name | — |
 | **User** | team | Team |
@@ -50,70 +47,78 @@ No special access needed — anyone can sign up and test the full flow themselve
 | **Task** | title, description, due_date, status, priority | project (Project), assigned_to (User), created_by (User) |
 | **Comment** | text | task (Task), author (User) |
 
-`status` and `priority` are **Option Sets** (fixed value lists), keeping the data consistent. Every relationship is modeled as a direct reference to another Data Type — Bubble's equivalent of a foreign key in a relational database.
+`status` e `priority` são **Option Sets** (listas fixas de valores), garantindo consistência dos dados. Todo relacionamento entre entidades é modelado como referência direta a outro Data Type — o equivalente, no Bubble, a uma chave estrangeira em um banco relacional.
 
-Full details on the data model, workflows, and evidence screenshots are in the project's theoretical document (`documento_teorico_portal_tarefas.docx`).
+Detalhamento completo da modelagem, dos workflows e prints de evidência estão no documento teórico do projeto (`documento_teorico_portal_tarefas.docx`).
 
 ---
 
-## ⚙️ Key workflows
+## ⚙️ Principais workflows
 
-| User action | What happens |
+| Ação do usuário | O que acontece |
 |---|---|
-| Creates a project | A new Project record is created and the form clears automatically |
-| Creates a task | A new Task record is created, linked to the current project, and the form clears |
-| Changes status/priority | The Task record updates in real time — no "save" button needed |
-| Writes a comment | A new Comment record is created, linked to the task and the author, and the field clears |
-| Clicks "← Back" | Navigates to the previous page, carrying the right data (e.g. the current task's project) |
+| Cria um projeto | Novo registro de Project é criado e o formulário é limpo automaticamente |
+| Cria uma tarefa | Novo registro de Task é criado, vinculado ao projeto atual, e o formulário é limpo |
+| Muda o status/prioridade | O registro da Task é atualizado em tempo real, sem precisar de botão "salvar" |
+| Escreve um comentário | Novo registro de Comment é criado, vinculado à tarefa e ao autor, e o campo é limpo |
+| Clica em "← Voltar" | Navega para a página anterior, levando o dado certo (ex: o projeto da tarefa atual) |
 
 ---
 
-## 🖥️ Screens and navigation
+## 🖥️ Telas e navegação
 
-| Screen | What it shows | Usability notes |
+| Tela | O que mostra | Notas de usabilidade |
 |---|---|---|
-| **Index** (login/sign up) | Login and account creation form | Primary action (log in) is prominent; new users sign up on the same screen, no extra navigation needed |
-| **Dashboard** | New-project form + list of the user's projects | Form always visible at the top, list below — matching the natural "create → see it created" flow |
-| **Project** | Project details + new-task form + task list | "← Back" button returns straight to the Dashboard; project name stays visible at the top so users always know where they are |
-| **Task** | Task details, status/priority dropdowns, comment list | "← Back" returns to the correct project (not a generic list); status and priority save on selection, with no extra confirmation step |
+| **Index** (login/cadastro) | Formulário de login e criação de conta | Ação primária (entrar) em destaque; usuário novo cria conta na mesma tela, sem precisar navegar para outro lugar |
+| **Dashboard** | Formulário de novo projeto + lista dos projetos do usuário | Formulário sempre visível no topo, lista abaixo, para o fluxo natural "criar → ver criado" |
+| **Project** | Dados do projeto + formulário de nova tarefa + lista de tarefas | Botão "← Voltar" leva direto à Dashboard; nome do projeto sempre visível no topo da tela para orientar o usuário sobre onde está |
+| **Task** | Detalhes da tarefa, dropdowns de status/prioridade, lista de comentários | Botão "← Voltar" retorna ao projeto correto (não a uma lista genérica); status e prioridade salvam ao selecionar, sem exigir um passo extra de confirmação |
 
-Every screen follows the same visual pattern (white cards with soft shadows over a light-gray background, buttons and inputs sharing the same global style), keeping the experience consistent across the whole app.
-
----
-
-## 🛠️ Tech stack
-
-- **[Bubble.io](https://bubble.io)** — no-code platform for the database, business logic (workflows), and UI, all in one visual environment.
-- **Bubble Data Types & Option Sets** — relational data modeling.
-- **Bubble Workflows** — business logic (record creation, real-time updates, page navigation).
-- **Bubble Deploy** — app publishing (Free plan).
+Todas as telas seguem o mesmo padrão visual (cards brancos com sombra sobre fundo cinza claro, botões e inputs com o mesmo estilo global), o que mantém a experiência consistente em toda a navegação.
 
 ---
 
-## 📸 Screenshots
+## 🛠️ Tecnologias utilizadas
 
-**Index — Login / Sign up**
+- **[Bubble.io](https://bubble.io)** — plataforma no-code para banco de dados, lógica de negócio (workflows) e interface, tudo em um único ambiente visual.
+- **Bubble Data Types & Option Sets** — modelagem do banco de dados relacional.
+- **Bubble Workflows** — lógica de negócio (criação de registros, atualização em tempo real, navegação entre páginas).
+- **Bubble Deploy** — publicação da aplicação (plano Free).
+
+---
+
+## 📸 Capturas de tela
+
+**Index — Login**
 
 ![Login](screenshots/01-index-login.png)
 
-**Dashboard — Create project & project list**
+**Signup — Criação de conta**
 
-![Create project](screenshots/02-dashboard-new-project.png)
-![My projects](screenshots/03-dashboard-my-projects.png)
+![Cadastro](screenshots/08-signup.png)
 
-**Project — Project details & tasks**
+**Dashboard — Criar projeto e lista de projetos**
 
-![Project](screenshots/04-project-view.png)
-![Task list](screenshots/05-project-tasks-list.png)
+![Dashboard](screenshots/02-dashboard-new-project.png)
 
-**Task — Details, status/priority & comments**
+**Project — Criar e listar tarefas**
 
-![Task detail](screenshots/06-task-detail.png)
-![Comments](screenshots/07-task-comments.png)
+![Projeto](screenshots/04-project-view.png)
+
+**Task — Status, prioridade e comentários**
+
+![Detalhe da tarefa](screenshots/06-task-detail.png)
+
+---
+
+## 🎥 Vídeo pitch
+
+- **Português:** _em breve_
+- **English:** _em breve_
 
 ---
 
 ## 🔗 Links
 
-- **Live app:** https://ligialopes88.bubbleapps.io/version-test
-- **Theoretical document + functionality evidence (database and workflows):** `documento_teorico_portal_tarefas.docx`
+- **Aplicação publicada:** https://ligialopes88.bubbleapps.io/version-test
+- **Documento teórico + evidências de funcionamento (banco de dados e workflows):** `documento_teorico_portal_tarefas.docx`
