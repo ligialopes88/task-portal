@@ -93,29 +93,29 @@ Todas as telas seguem o mesmo padrão visual (cards brancos com sombra sobre fun
 
 **Index — Login**
 
-![Login](screenshots/01-index-login.png)
+![Login](01-index-login.png)
 
 **Signup — Criação de conta**
 
-![Cadastro](screenshots/08-signup.png)
+![Cadastro](08-signup.png)
 
 **Dashboard — Criar projeto e lista de projetos**
 
-![Dashboard](screenshots/02-dashboard-new-project.png)
+![Dashboard](02-dashboard-new-project.png)
 
 **Project — Criar e listar tarefas**
 
-![Projeto](screenshots/04-project-view.png)
+![Projeto](04-project-view.png)
 
 **Task — Status, prioridade e comentários**
 
-![Detalhe da tarefa](screenshots/06-task-detail.png)
+![Detalhe da tarefa](06-task-detail.png)
 
 ---
 
 ## 🎥 Vídeo pitch
 
-- **Português:** _em breve_
+- **Português:** https://youtu.be/AbV81ar2-g0
 - **English:** _em breve_
 
 ---
