@@ -94,30 +94,30 @@ Every screen follows the same visual pattern (beige/terracotta/green palette, ce
 
 **Index — Login**
 
-![Login](screenshots/01-index-login.png)
+![Login](01-index-login.png)
 
 **Signup — Create account**
 
-![Signup](screenshots/08-signup.png)
+![Signup](08-signup.png)
 
 **Dashboard — Create project & project list**
 
-![Dashboard](screenshots/02-dashboard-new-project.png)
+![Dashboard](02-dashboard-new-project.png)
 
 **Project — Create & list tasks**
 
-![Project](screenshots/04-project-view.png)
+![Project](04-project-view.png)
 
 **Task — Status, priority & comments**
 
-![Task detail](screenshots/06-task-detail.png)
+![Task detail](06-task-detail.png)
 
 ---
 
 ## 🎥 Pitch video
 
+- **Português:** https://youtu.be/AbV81ar2-g0
 - **English:** _coming soon_
-- **Português:** _coming soon_
 
 ---
 
